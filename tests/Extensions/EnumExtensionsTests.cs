@@ -26,6 +26,22 @@ public class EnumExtensionsTests
     }
 
     [Test]
+    public void GetDescription_WhenEnumValueIsUndefined_ShouldThrowInvalidOperationException()
+    {
+        // Arrange
+        TestEnum value = (TestEnum)999;
+
+        // Act
+        Action action = () => value.GetDescription();
+
+        // Assert
+        action.Should()
+            .Throw<InvalidOperationException>()
+            .WithMessage(
+                $"Enum value '{value}' does not correspond to a defined enum member.");
+    }
+
+    [Test]
     public void GetDisplayName_WhenEnumValueHasDisplayName_ShouldReturnDisplayName()
     {
         // Act
@@ -46,5 +62,21 @@ public class EnumExtensionsTests
             .Throw<InvalidOperationException>()
             .WithMessage(
                 $"Enum value '{TestEnum.Second}' is missing a {nameof(DisplayNameAttribute)}.");
+    }
+
+    [Test]
+    public void GetDisplayName_WhenEnumValueIsUndefined_ShouldThrowInvalidOperationException()
+    {
+        // Arrange
+        TestEnum value = (TestEnum)999;
+
+        // Act
+        Action action = () => value.GetDisplayName();
+
+        // Assert
+        action.Should()
+            .Throw<InvalidOperationException>()
+            .WithMessage(
+                $"Enum value '{value}' does not correspond to a defined enum member.");
     }
 }

@@ -19,13 +19,16 @@ public static class EnumExtensions
     /// The description defined by the <see cref="DescriptionAttribute"/>.
     /// </returns>
     /// <exception cref="InvalidOperationException">
-    /// Thrown when the enum value does not define a
-    /// <see cref="DescriptionAttribute"/>.
+    /// Thrown when the enum value does not correspond to a defined enum member
+    /// or does not define a <see cref="DescriptionAttribute"/>.
     /// </exception>
     public static string GetDescription<TEnum>(this TEnum value)
         where TEnum : struct, Enum
     {
-        FieldInfo field = typeof(TEnum).GetField(value.ToString());
+        FieldInfo field = typeof(TEnum).GetField(value.ToString())
+            ?? throw new InvalidOperationException(
+                $"Enum value '{value}' does not correspond to a defined enum member.");
+
         var attribute = field.GetCustomAttribute<DescriptionAttribute>();
         return attribute?.Value
             ?? throw new InvalidOperationException(
@@ -46,13 +49,16 @@ public static class EnumExtensions
     /// The display name defined by the <see cref="DisplayNameAttribute"/>.
     /// </returns>
     /// <exception cref="InvalidOperationException">
-    /// Thrown when the enum value does not define a
-    /// <see cref="DisplayNameAttribute"/>.
+    /// Thrown when the enum value does not correspond to a defined enum member
+    /// or does not define a <see cref="DescriptionAttribute"/>.
     /// </exception>
     public static string GetDisplayName<TEnum>(this TEnum value)
         where TEnum : struct, Enum
     {
-        FieldInfo field = typeof(TEnum).GetField(value.ToString());
+        FieldInfo field = typeof(TEnum).GetField(value.ToString())
+            ?? throw new InvalidOperationException(
+                $"Enum value '{value}' does not correspond to a defined enum member.");
+
         var attribute = field.GetCustomAttribute<DisplayNameAttribute>();
         return attribute?.Value
             ?? throw new InvalidOperationException(
